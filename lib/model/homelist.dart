@@ -1,5 +1,6 @@
 
 import 'package:flutter/widgets.dart';
+import 'package:flutter_dymanic_ui/introduction_animation/introduction_animation_screen.dart';
 
 class HomeList {
   HomeList({
@@ -12,19 +13,23 @@ class HomeList {
 
   static List<HomeList> homeList = [
     HomeList(
-      imagePath: 'assets/introduction_animation/introduction_animation.png',
-      // navigateScreen: IntroductionAnimationScreen(),
+      // imagePath: 'assets/introduction_animation/introduction_animation.png',
+      imagePath: 'assets/hotel/hotel_4.png',
+      navigateScreen: IntroductionAnimationScreen(),
     ),
     HomeList(
-      imagePath: 'assets/hotel/hotel_booking.png',
+      imagePath: 'assets/hotel/hotel_3.png',
+      // imagePath: 'assets/hotel/hotel_booking.png',
       // navigateScreen: HotelHomeScreen(),
     ),
     HomeList(
-      imagePath: 'assets/fitness_app/fitness_app.png',
+      imagePath: 'assets/hotel/hotel_2.png',
+      // imagePath: 'assets/fitness_app/fitness_app.png',
       // navigateScreen: FitnessAppHomeScreen(),
     ),
     HomeList(
-      imagePath: 'assets/design_course/design_course.png',
+      imagePath: 'assets/hotel/hotel_1.png',
+      // imagePath: 'assets/design_course/design_course.png',
       // navigateScreen: DesignCourseHomeScreen(),
     ),
   ];
