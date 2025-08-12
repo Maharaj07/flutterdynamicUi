@@ -1,5 +1,6 @@
 
 import 'package:flutter/widgets.dart';
+import 'package:flutter_dymanic_ui/design_course/home_design_course.dart';
 import 'package:flutter_dymanic_ui/introduction_animation/introduction_animation_screen.dart';
 
 class HomeList {
@@ -30,7 +31,7 @@ class HomeList {
     HomeList(
       imagePath: 'assets/hotel/hotel_1.png',
       // imagePath: 'assets/design_course/design_course.png',
-      // navigateScreen: DesignCourseHomeScreen(),
+      navigateScreen: DesignCourseHomeScreen(),
     ),
   ];
 }
