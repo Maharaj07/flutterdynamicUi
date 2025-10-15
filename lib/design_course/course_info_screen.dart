@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'design_course_app_theme.dart';
+import 'package:getwidget/getwidget.dart';
+
 
 class CourseInfoScreen extends StatefulWidget {
   @override
@@ -233,15 +235,26 @@ class _CourseInfoScreenState extends State<CourseInfoScreen>
                                         ],
                                       ),
                                       child: Center(
-                                        child: Text(
-                                          'Join Course',
-                                          textAlign: TextAlign.left,
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 18,
-                                            letterSpacing: 0.0,
-                                            color: DesignCourseAppTheme
-                                                .nearlyWhite,
+                                        child: GestureDetector(
+                                          onTap: () => GFToast.showToast(
+                                            'oops!!!..Under the development..pls wait...Will let you know ..Once Ready',
+                                            context,
+                                            toastPosition: GFToastPosition.BOTTOM,
+                                            trailing:  Icon(
+                                              Icons.notifications,
+                                              color: GFColors.INFO,
+                                            )
+                                          ),
+                                          child: Text(
+                                            'Join Course',
+                                            textAlign: TextAlign.left,
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 18,
+                                              letterSpacing: 0.0,
+                                              color: DesignCourseAppTheme
+                                                  .nearlyWhite,
+                                            ),
                                           ),
                                         ),
                                       ),

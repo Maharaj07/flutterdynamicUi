@@ -1,10 +1,10 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_dymanic_ui/design_course/category_list_view.dart';
 import 'package:flutter_dymanic_ui/design_course/course_info_screen.dart';
 import 'package:flutter_dymanic_ui/design_course/popular_course_list_view.dart';
 import 'package:flutter_dymanic_ui/main.dart';
 import 'design_course_app_theme.dart';
+import 'package:getwidget/getwidget.dart';
 
 class DesignCourseHomeScreen extends StatefulWidget {
   @override
@@ -22,9 +22,7 @@ class _DesignCourseHomeScreenState extends State<DesignCourseHomeScreen> {
         backgroundColor: Colors.transparent,
         body: Column(
           children: <Widget>[
-            SizedBox(
-              height: MediaQuery.of(context).padding.top,
-            ),
+            SizedBox(height: MediaQuery.of(context).padding.top),
             getAppBarUI(),
             Expanded(
               child: SingleChildScrollView(
@@ -34,9 +32,7 @@ class _DesignCourseHomeScreenState extends State<DesignCourseHomeScreen> {
                     children: <Widget>[
                       getSearchBarUI(),
                       getCategoryUI(),
-                      Flexible(
-                        child: getPopularCourseUI(),
-                      ),
+                      Flexible(child: getPopularCourseUI()),
                     ],
                   ),
                 ),
@@ -66,30 +62,26 @@ class _DesignCourseHomeScreenState extends State<DesignCourseHomeScreen> {
             ),
           ),
         ),
-        const SizedBox(
-          height: 16,
-        ),
+        const SizedBox(height: 16),
         Padding(
           padding: const EdgeInsets.only(left: 16, right: 16),
           child: Row(
             children: <Widget>[
               getButtonUI(CategoryType.ui, categoryType == CategoryType.ui),
-              const SizedBox(
-                width: 16,
-              ),
+              const SizedBox(width: 16),
               getButtonUI(
-                  CategoryType.coding, categoryType == CategoryType.coding),
-              const SizedBox(
-                width: 16,
+                CategoryType.coding,
+                categoryType == CategoryType.coding,
               ),
+              const SizedBox(width: 16),
               getButtonUI(
-                  CategoryType.basic, categoryType == CategoryType.basic),
+                CategoryType.basic,
+                categoryType == CategoryType.basic,
+              ),
             ],
           ),
         ),
-        const SizedBox(
-          height: 16,
-        ),
+        const SizedBox(height: 16),
         CategoryListView(
           callBack: () {
             moveTo();
@@ -122,7 +114,7 @@ class _DesignCourseHomeScreenState extends State<DesignCourseHomeScreen> {
                 moveTo();
               },
             ),
-          )
+          ),
         ],
       ),
     );
@@ -149,11 +141,12 @@ class _DesignCourseHomeScreenState extends State<DesignCourseHomeScreen> {
     return Expanded(
       child: Container(
         decoration: BoxDecoration(
-            color: isSelected
-                ? DesignCourseAppTheme.nearlyBlue
-                : DesignCourseAppTheme.nearlyWhite,
-            borderRadius: const BorderRadius.all(Radius.circular(24.0)),
-            border: Border.all(color: DesignCourseAppTheme.nearlyBlue)),
+          color: isSelected
+              ? DesignCourseAppTheme.nearlyBlue
+              : DesignCourseAppTheme.nearlyWhite,
+          borderRadius: const BorderRadius.all(Radius.circular(24.0)),
+          border: Border.all(color: DesignCourseAppTheme.nearlyBlue),
+        ),
         child: Material(
           color: Colors.transparent,
           child: InkWell(
@@ -166,7 +159,11 @@ class _DesignCourseHomeScreenState extends State<DesignCourseHomeScreen> {
             },
             child: Padding(
               padding: const EdgeInsets.only(
-                  top: 12, bottom: 12, left: 18, right: 18),
+                top: 12,
+                bottom: 12,
+                left: 18,
+                right: 18,
+              ),
               child: Center(
                 child: Text(
                   txt,
@@ -246,15 +243,13 @@ class _DesignCourseHomeScreenState extends State<DesignCourseHomeScreen> {
                       width: 60,
                       height: 60,
                       child: Icon(Icons.search, color: HexColor('#B9BABC')),
-                    )
+                    ),
                   ],
                 ),
               ),
             ),
           ),
-          const Expanded(
-            child: SizedBox(),
-          )
+          const Expanded(child: SizedBox()),
         ],
       ),
     );
@@ -296,16 +291,20 @@ class _DesignCourseHomeScreenState extends State<DesignCourseHomeScreen> {
           Container(
             width: 60,
             height: 60,
-            child: Image.asset('assets/design_course/userImage.png'),
-          )
+            child: GestureDetector(
+              onTap: () => GFToast.showToast(
+                'GetFlutter is an open source library that comes with pre-build 1000+ UI components.',
+                context,
+                toastPosition: GFToastPosition.BOTTOM
+              ),
+
+              child: Image.asset('assets/design_course/userImage.png'),
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-enum CategoryType {
-  ui,
-  coding,
-  basic,
-}
+enum CategoryType { ui, coding, basic }
